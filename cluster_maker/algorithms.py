@@ -196,6 +196,8 @@ def kmeans_plusplus(
     return labels, centroids
 
 
+
+
 def auto_kmeans(
     X: np.ndarray,
     k_max: int = 20,
@@ -236,9 +238,13 @@ def auto_kmeans(
     if n_init < 1:
         raise ValueError("n_init must be a positive integer.")
 
+    k_upper = min(k_max, X.shape[0] - 1, len(np.unique(X, axis=0)))
+    if k_upper < 2:
+        raise ValueError("X must contain at least 3 samples and 2 distinct points.")
+
     best_score = -np.inf
     best_labels, best_centroids = None, None
-    for k in range(2, min(k_max, X.shape[0] - 1) + 1):
+    for k in range(2, k_upper + 1):  # FIX: was range(2, min(k_max, X.shape[0] - 1) + 1)
         # Best of n_init random starts for this k (lowest inertia)
         best_inertia = np.inf
         for start in range(n_init):
