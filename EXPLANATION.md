@@ -35,7 +35,7 @@ The script ran without errors, but it did not do what its header describes:
   `np.argsort(pca.explained_variance_ratio_)[::-1]`
 - `kmeans(X_std, k=3, random_state=42)` became
   `kmeans(Z_reduced, k=3, random_state=42)`
-- The single scatter call with `c=range(len(labels))` was replaced by   c=labels
+- The single scatter call with `c=range(len(labels))` was replaced by   `c=labels`
 - `plt.legend()` was added before `plt.show()`
 
 ### What the fixed script does
@@ -43,4 +43,4 @@ It standardises the four features, projects them onto the two principal
 components with the largest explained variance, runs
 the package's K-means with k = 3 on that 2D data, and plots three well-separated
 clusters of 100 points each, with each centroid at the centre of its cluster
-and a legend. The silhouette score improves from about -0.03 to about 0.84.
+and a legend for indicating centroids. The silhouette score improves from about -0.03 to about 0.84.
