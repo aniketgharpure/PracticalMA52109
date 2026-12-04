@@ -44,3 +44,23 @@ components with the largest explained variance, runs
 the package's K-means with k = 3 on that 2D data, and plots three well-separated
 clusters of 100 points each, with each centroid at the centre of its cluster
 and a legend for indicating centroids. The silhouette score improves from about -0.03 to about 0.84.
+
+
+
+## Task 4: Effect of dispersion on K-means cluster area -
+
+`demo/cluster_experiment.py` uses `define_dataframe_structure` and `simulate_data` to generate 300 points around three fixed centres (an equilateral triangle with side 10), for 20 values of `cluster_std` from 0.25 to 5, with 5 datasets per value. Each dataset is clustered with the
+`cluster_maker` `kmeans` (k = 3). The best of 5 random starts is kept, judged by `compute_inertia`, because a single start sometimes merges two clusters. 
+The area of each cluster is the area of its convex hull (`ConvexHull(...).volume`, since in 2D `.area` is the
+perimeter). The mean area per cluster is plotted against `cluster_std`, both for the K-means
+clusters and for the true clusters.
+
+**Findings.** Cluster area grows with dispersion. For small `cluster_std` (up to about 1.5) the
+clusters are well separated, K-means finds the true clusters, and the two curves coincide. The
+area grows roughly with the square of `cluster_std` (for example 4.25 at 0.5 and 17.0 at 1.0), as
+expected for a two-dimensional area when the spread of the points doubles. For larger
+`cluster_std` the clusters overlap. K-means assigns each point to its nearest centroid, so its
+clusters cannot overlap and they grow more slowly than the true ones: at `cluster_std = 5` the
+K-means area is about 245, against 425 for the true clusters. So once the dispersion is large
+compared with the distance between the centres, K-means increasingly underestimates the area of
+the real groups.
