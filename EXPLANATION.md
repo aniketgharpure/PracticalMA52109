@@ -35,8 +35,7 @@ The script ran without errors, but it did not do what its header describes:
   `np.argsort(pca.explained_variance_ratio_)[::-1]`
 - `kmeans(X_std, k=3, random_state=42)` became
   `kmeans(Z_reduced, k=3, random_state=42)`
-- The single scatter call with `c=range(len(labels))` was replaced by a loop
-  that plots each cluster separately with `label=f'Cluster {j}'`
+- The single scatter call with `c=range(len(labels))` was replaced by   c=labels
 - `plt.legend()` was added before `plt.show()`
 
 ### What the fixed script does
